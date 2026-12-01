@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}{{ book.title }} — Form & Field{% endblock %}
+{% block container %}
+<div class="breadcrumb"><a href="{{ url_for('home') }}">Collection</a> / <a href="{{ url_for('category', categoryId=book.categoryId) }}">{{ book.categoryName }}</a></div>
+<section class="detail-layout">
+    <div class="detail-image"><img src="{{ url_for('static', filename='images/books/' + book.image) }}" alt="Catalog artwork for {{ book.title }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/books/placeholder.jpg') }}';"><p class="image-note">Original catalog artwork · not the publisher's cover</p></div>
+    <div class="detail-content">
+        <p class="eyebrow">BOOK / {{ '%02d'|format(book.bookId) }}</p>
+        <h1>{{ book.title }}</h1>
+        <p class="detail-author">{{ book.author }}</p>
+        <p class="detail-price">${{ '%.2f'|format(book.price) }}</p>
+        <dl class="metadata">
+            <div><dt>ISBN</dt><dd>{{ book.isbn }}</dd></div>
+            <div><dt>Category</dt><dd><a href="{{ url_for('category', categoryId=book.categoryId) }}">{{ book.categoryName }}</a></dd></div>
+            <div><dt>Read Now</dt><dd>{% if book.readNow == 1 %}Yes — marked for reading{% else %}No{% endif %}</dd></div>
+        </dl>
+        <a class="button" href="{{ url_for('category', categoryId=book.categoryId) }}">Back to collection <span>↗</span></a>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% block title %}{{ pageTitle }} — Form & Field{% endblock %}
+{% block container %}
+<div class="catalog-layout">
+    <aside class="sidebar">
+        <p class="eyebrow">BROWSE / COLLECTIONS</p>
+        <a class="side-link" href="{{ url_for('home') }}">All categories</a>
+        {% for cat in categories %}
+            <a class="side-link {% if selectedCategory and selectedCategory.categoryId == cat.categoryId %}active{% endif %}" href="{{ url_for('category', categoryId=cat.categoryId) }}">{{ cat.categoryName }}</a>
+        {% endfor %}
+        <a class="side-link {% if readNowPage %}active{% endif %}" href="{{ url_for('read_now') }}">Read Now</a>
+    </aside>
+    <section class="catalog">
+        <p class="eyebrow">{% if readNowPage %}READING LIST{% elif searchTerm is not none %}SEARCH{% else %}COLLECTION / {{ '%02d'|format(selectedCategory.categoryId) }}{% endif %}</p>
+        <h1>{{ pageTitle }}</h1>
+        {% if searchTerm is not none %}<p class="muted">{% if searchTerm %}Titles matching “{{ searchTerm }}”{% else %}All titles{% endif %}</p>{% endif %}
+        {% if readNowPage %}<p class="muted">Titles marked Read Now in the catalog. Full-text reading is not provided.</p>{% endif %}
+        <div class="results-bar"><span>{{ books|length }} title{% if books|length != 1 %}s{% endif %}</span><span>Title A–Z</span></div>
+        {% if books %}
+        <div class="book-grid">
+            {% for book in books %}
+            <article class="book-card">
+                <a class="book-image" href="{{ url_for('book_detail', bookId=book.bookId) }}">
+                    <img src="{{ url_for('static', filename='images/books/' + book.image) }}" alt="Catalog artwork for {{ book.title }}" onerror="this.onerror=null;this.src='{{ url_for('static', filename='images/books/placeholder.jpg') }}';">
+                </a>
+                <div class="book-meta">
+                    <p class="eyebrow">{% if book.readNow == 1 %}<span class="dot"></span> READ NOW{% else %}IN THE CATALOG{% endif %}</p>
+                    <h2><a href="{{ url_for('book_detail', bookId=book.bookId) }}">{{ book.title }}</a></h2>
+                    <p class="author">{{ book.author }}</p>
+                    <a class="book-bottom" href="{{ url_for('book_detail', bookId=book.bookId) }}"><span>${{ '%.2f'|format(book.price) }}</span><span>Details ↗</span></a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="empty"><h2>No books found.</h2><p>Try another title or browse a different collection.</p><a class="text-link" href="{{ url_for('home') }}">Back to collections ↗</a></div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}
