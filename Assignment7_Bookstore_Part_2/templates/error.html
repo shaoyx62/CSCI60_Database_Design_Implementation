@@ -1,0 +1,5 @@
+{% extends 'base.html' %}
+{% block title %}Not found — Form & Field{% endblock %}
+{% block container %}
+<section class="empty error-page"><p class="eyebrow">CATALOG / NOT FOUND</p><h1>{{ error }}</h1><a class="button" href="{{ url_for('home') }}">Back to collection ↗</a></section>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Form & Field — Art & Design Books{% endblock %}
+{% block container %}
+<section class="hero">
+    <div>
+        <p class="eyebrow"><span class="dot"></span> A READING ROOM FOR CREATIVE PRACTICE</p>
+        <h1>Books for<br><em>curious minds.</em></h1>
+    </div>
+    <div class="hero-aside">
+        <p>Explore the ideas behind the things we make, the spaces we inhabit, and the ways we see.</p>
+        <a class="text-link" href="#collection">Explore the collection <span>↘</span></a>
+    </div>
+</section>
+<section id="collection" class="collection">
+    <div class="section-heading"><h2>Explore by category</h2><span class="eyebrow">{{ categories|length }} COLLECTIONS</span></div>
+    <div class="category-grid">
+        {% for category in categories %}
+        <a class="category-card" href="{{ url_for('category', categoryId=category.categoryId) }}">
+            <img src="{{ url_for('static', filename='images/categories/' + category.categoryImage) }}" alt="">
+            <div class="category-caption"><div><span class="eyebrow">COLLECTION / {{ '%02d'|format(loop.index) }}</span><h3>{{ category.categoryName }}</h3></div><span class="arrow">↗</span></div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+<section class="read-banner">
+    <div><p class="eyebrow">A SHORTLIST FOR YOUR NEXT READ</p><h2>Start reading.</h2></div>
+    <a class="button" href="{{ url_for('read_now') }}">Browse Read Now <span>↗</span></a>
+</section>
+{% endblock %}
